@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contacto | Yanina Timpano</title>
+  <title>Yanina Timpano | Liderazgo, Educación & Desarrollo Humano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --primary: #0F2C59;
-      --primary-light: #184075;
-      --bg-page: #F4F7FA;
+      --primary: #0F2C59;          /* Azul Oscuro Profundo */
+      --primary-light: #184075;    /* Azul Medio */
+      --accent-warm: #4185D2;      /* Azul Vibrante / Acento */
+      --accent-soft: #D0E1F9;      /* Azul Muy Claro */
+      --purple-soft: #2B4C7E;      /* Azul Acero */
+      --bg-page: #F4F7FA;          /* Fondo Claro con Tinte Azul */
       --bg-card: #FFFFFF;
       --text-main: #111827;
       --text-muted: #4B5563;
@@ -30,51 +33,259 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      line-height: 1.7;
     }
 
-    .contact-card {
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #07162C 100%);
+      color: white;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p.tagline {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--accent-soft);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    /* Stats Grid */
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 1.2rem 2rem;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Layout Main */
+    .main-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-warm);
+      margin: 0.8rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Grid 4 Lenguajes */
+    .languages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .lang-card {
       background: var(--bg-card);
       border-radius: var(--radius);
-      padding: 3rem 2rem;
+      padding: 2rem 1.5rem;
       box-shadow: var(--shadow);
-      max-width: 500px;
+      border-top: 4px solid var(--primary);
+      transition: transform 0.3s ease;
+    }
+
+    .lang-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .lang-card:nth-child(2) { border-top-color: var(--primary-light); }
+    .lang-card:nth-child(3) { border-top-color: var(--accent-warm); }
+    .lang-card:nth-child(4) { border-top-color: var(--purple-soft); }
+
+    .lang-card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .lang-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Card Bio & Interactive */
+    .bio-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+    }
+
+    .bio-text {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Desplegables Accordion */
+    .toggle-btn {
       width: 100%;
+      background: #EDF2F7;
+      border: none;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .toggle-btn span.icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-btn.active span.icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+      padding: 0 1rem;
+    }
+
+    .accordion-content.open {
+      max-height: 2000px;
+      transition: max-height 0.4s ease-in-out;
+      padding: 1.5rem 1rem 0.5rem;
+    }
+
+    .list-styled {
+      list-style: none;
+    }
+
+    .list-styled li {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .list-styled li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--accent-warm);
+    }
+
+    /* Links & Buttons */
+    .project-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--primary-light);
+    }
+
+    /* Contact Section con Botón Copiar */
+    .contact-section {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
       text-align: center;
     }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      color: var(--primary);
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
     .copy-email-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
       background: #F1F5F9;
       border: 1px solid #CBD5E1;
-      padding: 1rem;
+      padding: 0.8rem 1.2rem;
       border-radius: 12px;
+      max-width: 480px;
+      width: 100%;
+      margin: 1rem auto 0;
     }
 
     .email-text {
       font-weight: 600;
       color: var(--primary);
-      font-size: 1.05rem;
+      font-size: 1rem;
       word-break: break-all;
     }
 
@@ -82,12 +293,13 @@
       background: var(--primary);
       color: white;
       border: none;
-      padding: 0.8rem 1.5rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn-copy:hover {
@@ -97,21 +309,147 @@
     .btn-copy.copied {
       background: #10B981;
     }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.2rem; }
+      .bio-card, .contact-section { padding: 1.5rem; }
+      .copy-email-box { flex-direction: column; }
+      .btn-copy { width: 100%; }
+    }
   </style>
 </head>
 <body>
 
-  <main class="contact-card">
+  <!-- HERO SECTION -->
+  <header class="hero">
     <h1>Yanina Timpano</h1>
-    <p>¿Querés que conectemos o trabajemos en conjunto? Copiá mi correo directo para escribirme:</p>
-
-    <div class="copy-email-box">
-      <span class="email-text" id="emailToCopy">yaninapaulatimpano@gmail.com</span>
-      <button class="btn-copy" id="copyBtn" onclick="copyEmail()">📋 Copiar Mail</button>
+    <p class="tagline">"Una mujer apasionada por explorar lo humano en todos sus lenguajes."</p>
+    
+    <div class="stats-container">
+      <div class="stat-card">
+        <span class="stat-number">15+</span>
+        <span class="stat-label">Años en Políticas de Empleo</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">Años Liderando Personas & HR</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">2026</span>
+        <span class="stat-label">Consteladora Transgeneracional</span>
+      </div>
     </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- 4 LENGUAJES SECTION -->
+    <h2 class="section-title">Cuatro Lenguajes, Una Misma Mirada: Sistemas</h2>
+    
+    <div class="languages-grid">
+      <div class="lang-card">
+        <h3>Organizaciones</h3>
+        <p>Liderazgo de Capital Humano, cultura, experiencia del empleado, performance y transformación estratégica.</p>
+      </div>
+      <div class="lang-card">
+        <h3>Educación</h3>
+        <p>Docencia, formación pedagógica de jóvenes y adultos, talleres y diseño de experiencias de aprendizaje.</p>
+      </div>
+      <div class="lang-card">
+        <h3>Desarrollo Humano</h3>
+        <p>Psicología Social, Counselling, Psicología Transgeneracional, Arteterapia y acompañamiento de procesos.</p>
+      </div>
+      <div class="lang-card">
+        <h3>Arte & Expresión</h3>
+        <p>Fotografía, escritura, música, canto, cine e ilustración como recursos de exploración. Payamedicina y clown.</p>
+      </div>
+    </div>
+
+    <!-- SOBRE MI & INTERACTIVO -->
+    <section class="bio-card">
+      <h2 style="color: var(--primary); margin-bottom: 1rem;">Biografía & Propuesta</h2>
+      <p class="bio-text">
+        Mi recorrido profesional conecta las organizaciones, la educación, el acompañamiento personal, el arte y las historias familiares.
+        Mi propósito se centra en comprender cómo las personas construyen sentido, vínculos e identidad para abrir posibilidades reales de transformación.
+      </p>
+
+      <!-- BOTÓN 1: FORMACIÓN -->
+      <button class="toggle-btn" onclick="toggleAccordion('formacion-content', this)">
+        <span>Ver Trayectoria & Formación Académica</span>
+        <span class="icon">▼</span>
+      </button>
+      
+      <div id="formacion-content" class="accordion-content">
+        <ul class="list-styled">
+          <li><strong>Licenciada en Relaciones Laborales</strong> (2010)</li>
+          <li><strong>Psicóloga Social</strong> (2016)</li>
+          <li><strong>Formación Pedagógica</strong> (2018)</li>
+          <li><strong>Diplomatura en Educación de Jóvenes y Adultos</strong> - Universidad Pedagógica</li>
+          <li><strong>Gestora Educativa</strong> - FLACSO (2019)</li>
+          <li><strong>Posgrado en Psicología Organizacional</strong> - UBA (2020)</li>
+          <li><strong>Docencia Universitaria</strong> - UNLAM (2021)</li>
+          <li><strong>Agile Coach</strong> - UTN (2021)</li>
+          <li><strong>Especializaciones en HR IT:</strong> Marca empleadora, experiencia del empleado/a, gestión del conocimiento, cultura y diversidad.</li>
+          <li><strong>Counsellor Psicológica</strong> (2025)</li>
+          <li><strong>Consteladora Transgeneracional</strong> (2026)</li>
+        </ul>
+      </div>
+
+      <!-- BOTÓN 2: PROYECTOS -->
+      <button class="toggle-btn" onclick="toggleAccordion('proyectos-content', this)">
+        <span>Ecosistema de Proyectos</span>
+        <span class="icon">▼</span>
+      </button>
+
+      <div id="proyectos-content" class="accordion-content">
+        <ul class="list-styled">
+          <li><strong>Consultora BIG BANG:</strong> Strategic People System. Diseñamos organizaciones preparadas para escalar.</li>
+          <li><strong>Garabatosa:</strong> Ilustraciones con sentido.</li>
+          <li><strong>Raíces y Alas:</strong> Autora de libro en proceso.</li>
+          <li><strong>Payasocial / Payamédica:</strong> Clownterapia e intervención social.</li>
+        </ul>
+
+        <div class="project-links">
+          <a href="https://bigbanghr.netlify.app/" target="_blank" class="btn-link">🌐 Consultora Big Bang</a>
+          <a href="https://www.linkedin.com/in/yanina-paula-timpano/" target="_blank" class="btn-link">🔗 LinkedIn</a>
+          <a href="https://medium.com/@yaninapaulatimpano" target="_blank" class="btn-link">📝 Blog Medium</a>
+          <a href="https://open.spotify.com/episode/0SIBNyMPNZ2lgzxq0MPVAQ" target="_blank" class="btn-link">🎙️ Podcast Diversidad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO CON BOTÓN PARA COPIAR MAIL -->
+    <section class="contact-section">
+      <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Contacto</h2>
+      <p style="color: var(--text-muted);">¿Querés que conectemos o trabajemos en conjunto? Copiá mi correo directo:</p>
+
+      <div class="copy-email-box">
+        <span class="email-text" id="emailToCopy">yaninapaulatimpano@gmail.com</span>
+        <button class="btn-copy" id="copyBtn" onclick="copyEmail()">📋 Copiar Mail</button>
+      </div>
+    </section>
+
   </main>
 
+  <footer>
+    <p>&copy; 2026 Yanina Timpano. Todos los derechos reservados.</p>
+  </footer>
+
   <script>
+    function toggleAccordion(id, btnElement) {
+      const content = document.getElementById(id);
+      content.classList.toggle('open');
+      btnElement.classList.toggle('active');
+    }
+
     function copyEmail() {
       const email = document.getElementById('emailToCopy').innerText;
       const btn = document.getElementById('copyBtn');
