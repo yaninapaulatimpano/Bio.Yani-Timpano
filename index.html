@@ -3,347 +3,326 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yanina Timpano | Liderazgo, Educación & Desarrollo Humano</title>
+  <title>Yani Timpano | Liderazgo, Educación & Desarrollo Humano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #0F2C59;
-      --primary-light: #184075;
-      --accent-warm: #4185D2;
-      --accent-soft: #D0E1F9;
-      --purple-soft: #2B4C7E;
-      --bg-page: #F4F7FA;
-      --bg-card: #FFFFFF;
-      --text-main: #111827;
-      --text-muted: #4B5563;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(15, 44, 89, 0.08);
+      color-scheme: dark;
+      --bg: #121016;
+      --panel: rgba(23, 20, 30, 0.9);
+      --text: #F8F4FF;
+      --muted: #D9D2E8;
+      --ink: #17151A;
+      --paper: #FBF8F1;
+      --pink: #FF5CA8;
+      --yellow: #FFD23F;
+      --teal: #2EE6C9;
+      --orange: #FF8A3D;
+      --violet: #B08CFF;
+      --lime: #BFF547;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.7;
+      font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.6;
+      isolation: isolate;
+      min-height: 100%;
+    }
+
+    #wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
     }
 
     h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Permanent Marker', 'Patrick Hand', cursive;
+      font-weight: 400;
+      line-height: 1.25;
     }
 
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #07162C 100%);
-      color: white;
-      padding: 5rem 1.5rem 4rem;
-      text-align: center;
-      position: relative;
+    /* Portada */
+    .hero { padding: 4rem 1.5rem 2rem; text-align: center; }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
     }
+
+    .hero-title { flex: 1 1 380px; min-width: 0; max-width: 560px; }
 
     .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      font-size: clamp(2.8rem, 9vw, 5rem);
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--ink);
+      transform: rotate(-2deg);
+      margin-bottom: 1.5rem;
     }
 
     .hero p.tagline {
-      font-size: 1.25rem;
-      font-style: italic;
-      color: var(--accent-soft);
-      max-width: 650px;
-      margin: 0 auto 2.5rem;
-      font-weight: 300;
+      display: inline-block;
+      font-size: 1.45rem;
+      background: var(--teal);
+      color: var(--ink);
+      padding: 0.5rem 1.1rem;
+      border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+      transform: rotate(1deg);
     }
 
-    /* Stats Grid */
-    .stats-container {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
+    .main-container { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
 
-    .stat-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(5px);
-      padding: 1.2rem 2rem;
-      border-radius: 12px;
-      text-align: center;
-      min-width: 160px;
-    }
-
-    .stat-number {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent-soft);
-      display: block;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      opacity: 0.9;
-    }
-
-    /* Layout Main */
-    .main-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem;
-    }
-
+    /* Cuatro lenguajes */
     .section-title {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 2.2rem;
+      padding: 0.6rem 1.4rem;
       text-align: center;
-      font-size: 2.2rem;
-      color: var(--primary);
-      margin-bottom: 2.5rem;
-      position: relative;
+      text-wrap: balance;
+      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+      color: var(--teal);
+      background: var(--panel);
+      border-bottom: 5px solid var(--pink);
+      border-radius: 18px;
     }
 
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 50px;
-      height: 3px;
-      background: var(--accent-warm);
-      margin: 0.8rem auto 0;
-      border-radius: 2px;
-    }
-
-    /* Grid 4 Lenguajes */
     .languages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.6rem;
       margin-bottom: 3.5rem;
     }
 
     .lang-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 2rem 1.5rem;
-      box-shadow: var(--shadow);
-      border-top: 4px solid var(--primary);
-      transition: transform 0.3s ease;
+      --c: var(--pink);
+      background: var(--panel);
+      border: 3px solid var(--c);
+      border-radius: 24px 12px 26px 10px;
+      box-shadow: 7px 7px 0 var(--c);
+      padding: 1.5rem 1.3rem;
+      transform: rotate(-1deg);
+      transition: transform 0.25s ease;
     }
 
-    .lang-card:hover {
-      transform: translateY(-5px);
+    .lang-card:nth-child(2) { --c: var(--teal); transform: rotate(1deg); }
+    .lang-card:nth-child(3) { --c: var(--yellow); }
+    .lang-card:nth-child(4) { --c: var(--violet); transform: rotate(1deg); }
+    .lang-card:hover { transform: rotate(0) translateY(-6px); }
+    .lang-card h3 { color: var(--c); font-size: 1.4rem; margin-bottom: 0.7rem; }
+    .lang-card p { color: var(--muted); }
+
+    /* Biografía y contacto */
+    .bio-card, .contact-section {
+      background: var(--panel);
+      border-radius: 28px;
+      padding: 2.2rem;
     }
 
-    .lang-card:nth-child(2) { border-top-color: var(--primary-light); }
-    .lang-card:nth-child(3) { border-top-color: var(--accent-warm); }
-    .lang-card:nth-child(4) { border-top-color: var(--purple-soft); }
+    .bio-card { border: 3px dashed var(--orange); margin-bottom: 3rem; }
+    .bio-card h2 { color: var(--orange); margin-bottom: 1rem; }
+    .bio-text { font-size: 1.25rem; margin-bottom: 1.2rem; }
 
-    .lang-card h3 {
-      font-size: 1.3rem;
-      color: var(--primary);
-      margin-bottom: 0.8rem;
-    }
-
-    .lang-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Card Bio & Interactive */
-    .bio-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 3rem;
-    }
-
-    .bio-text {
-      font-size: 1.1rem;
-      color: var(--text-main);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Desplegables Accordion */
     .toggle-btn {
       width: 100%;
-      background: #EDF2F7;
-      border: none;
-      padding: 1.2rem 1.5rem;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--primary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      cursor: pointer;
+      gap: 1rem;
       margin-top: 1rem;
-      transition: background 0.2s ease;
+      padding: 1rem 1.4rem;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.1rem;
+      text-align: left;
+      background: var(--violet);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      cursor: pointer;
     }
 
-    .toggle-btn:hover {
-      background: #E2E8F0;
-    }
-
-    .toggle-btn span.icon {
-      font-size: 1.2rem;
-      transition: transform 0.3s ease;
-    }
-
-    .toggle-btn.active span.icon {
-      transform: rotate(180deg);
-    }
+    .toggle-btn + .accordion-content + .toggle-btn { background: var(--teal); }
+    .toggle-btn:hover { filter: brightness(1.1); }
+    .toggle-btn span.icon { transition: transform 0.3s ease; }
+    .toggle-btn.active span.icon { transform: rotate(180deg); }
 
     .accordion-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
-      padding: 0 1rem;
+      visibility: hidden;
+      padding: 0 0.8rem;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), visibility 0s 0.1s;
     }
 
     .accordion-content.open {
-      max-height: 2000px;
+      max-height: none;
+      visibility: visible;
+      padding: 1.5rem 0.8rem 0.5rem;
       transition: max-height 0.4s ease-in-out;
-      padding: 1.5rem 1rem 0.5rem;
     }
 
-    .list-styled {
-      list-style: none;
-    }
+    .list-styled { list-style: none; }
 
-    .list-styled li {
-      position: relative;
-      padding-left: 1.8rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.95rem;
-    }
+    .list-styled li { position: relative; padding-left: 2rem; margin-bottom: 0.8rem; }
 
+    /* El lunar-ojo de Garabatosa como viñeta */
     .list-styled li::before {
-      content: '✦';
+      content: '';
       position: absolute;
       left: 0;
-      color: var(--accent-warm);
+      top: 0.45em;
+      width: 18px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--ink) 0 3px, var(--paper) 3.5px 6px, var(--pink) 6.5px);
     }
 
-    /* Links & Buttons */
-    .project-links {
+    .list-styled strong { color: var(--yellow); font-weight: 400; }
+
+    /* Proyectos y accesos */
+    .proj-row {
       display: flex;
-      gap: 0.8rem;
       flex-wrap: wrap;
-      margin-top: 1rem;
+      align-items: flex-start;
+      gap: 0.8rem 1.5rem;
+      padding-bottom: 0.8rem;
     }
+
+    .proj-row p { flex: 1 1 280px; min-width: 0; }
+    .proj-row .project-links { flex: 0 1 430px; }
+
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
     .btn-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      background: var(--primary);
-      color: white;
+      padding: 0.45rem 1.1rem;
+      background: var(--pink);
+      color: var(--ink);
+      border-radius: 999px;
       text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.2s ease;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease;
     }
 
-    .btn-link:hover {
-      background: var(--primary-light);
-    }
+    .btn-link:nth-child(2) { background: var(--teal); }
+    .btn-link:nth-child(3) { background: var(--yellow); }
+    .btn-link:nth-child(4) { background: var(--lime); }
+    .btn-link:hover { transform: translateY(-3px) rotate(-2deg); }
 
-    /* Contact Section con Botón Copiar */
-    .contact-section {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
+    .contact-section { border: 3px solid var(--lime); text-align: center; }
+    .contact-section h2 { color: var(--lime); margin-bottom: 0.5rem; }
+    .contact-section p { color: var(--muted); }
 
     .copy-email-box {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      padding: 0.8rem 1.2rem;
-      border-radius: 12px;
-      max-width: 480px;
       width: 100%;
-      margin: 1rem auto 0;
+      max-width: 540px;
+      margin-top: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      background: var(--paper);
+      border-radius: 16px;
     }
 
-    .email-text {
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 1rem;
-      word-break: break-all;
-    }
+    .email-text { color: var(--ink); font-size: 1.15rem; overflow-wrap: anywhere; }
 
     .btn-copy {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 1.05rem;
+      background: var(--orange);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
       cursor: pointer;
-      transition: background 0.2s ease;
       white-space: nowrap;
     }
 
-    .btn-copy:hover {
-      background: var(--primary-light);
+    .btn-copy.copied { background: var(--lime); }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+    /* Ver más de Raíces y Alas */
+    .ver-mas { flex-basis: 100%; }
+
+    .ver-mas summary { width: fit-content; list-style: none; cursor: pointer; background: var(--violet); }
+    .ver-mas summary::-webkit-details-marker { display: none; }
+
+    /* Raíces y Alas / Constelaciones */
+    .list-styled ul.sub { list-style: none; margin-top: 0.6rem; }
+
+    .libro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem; margin-top: 1.2rem; }
+    .libro img { flex: 0 1 300px; min-width: 0; width: 100%; height: auto; border-radius: 20px; border: 4px solid var(--lime); }
+
+    .paper-text {
+      flex: 1 1 320px;
+      min-width: 0;
+      max-width: 65ch;
+      padding: 1.4rem 1.5rem;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
     }
 
-    .btn-copy.copied {
-      background: #10B981;
-    }
+    .paper-text h3 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+    .paper-text p { margin-bottom: 0.9rem; }
+    .paper-text .firma { margin: 1.2rem 0 0; text-align: right; }
 
-    footer {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+    .constela { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
+    .constela img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .folleto { display: block; border: 4px solid var(--paper); border-radius: 18px; background: var(--paper); }
+    .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1rem; }
+
+    footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); }
+
+    footer p {
+      display: inline-block;
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 0.3rem 1.2rem;
     }
 
     @media (max-width: 600px) {
-      .hero h1 { font-size: 2.2rem; }
-      .bio-card, .contact-section { padding: 1.5rem; }
+      .hero { padding-top: 3rem; }
+      .bio-card, .contact-section { padding: 1.4rem; }
       .copy-email-box { flex-direction: column; }
       .btn-copy { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="wall" aria-hidden="true"></canvas>
+
   <!-- HERO SECTION -->
   <header class="hero">
-    <h1>Yanina Timpano</h1>
-    <p class="tagline">"Una mujer apasionada por explorar lo humano en todos sus lenguajes."</p>
-    
-    <div class="stats-container">
-      <div class="stat-card">
-        <span class="stat-number">15+</span>
-        <span class="stat-label">Años en Políticas de Empleo</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number">10+</span>
-        <span class="stat-label">Años Liderando Personas & HR</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number">2026</span>
-        <span class="stat-label">Consteladora Transgeneracional</span>
+    <div class="hero-top">
+      <div class="hero-title">
+        <h1>Yani Timpano</h1>
+        <p class="tagline">Entre lo sensible y lo incómodo.<br>Sistémica. Artivismo. Micropolítica.<br>La existencia no viene en un solo formato.</p>
       </div>
     </div>
   </header>
@@ -352,32 +331,32 @@
   <main class="main-container">
 
     <!-- 4 LENGUAJES SECTION -->
-    <h2 class="section-title">Cuatro Lenguajes, Una Misma Mirada: Sistemas</h2>
-    
+    <h2 class="section-title">Cuatro lenguajes, una misma mirada: Sistemas</h2>
+
     <div class="languages-grid">
       <div class="lang-card">
         <h3>Organizaciones</h3>
-        <p>Liderazgo de Capital Humano, cultura, experiencia del empleado, performance y transformación estratégica.</p>
+        <p>Liderazgo en Capital Humano, Estrategia, Procesos y Sistemas.</p>
       </div>
       <div class="lang-card">
         <h3>Educación</h3>
-        <p>Docencia, formación pedagógica de jóvenes y adultos, talleres y diseño de experiencias de aprendizaje.</p>
+        <p>Docencia, formación a jóvenes y adultos. Diseño y coordinación de talleres y experiencias de aprendizaje.</p>
       </div>
       <div class="lang-card">
         <h3>Desarrollo Humano</h3>
-        <p>Psicología Social, Counselling, Psicología Transgeneracional, Arteterapia y acompañamiento de procesos.</p>
+        <p>Psicología Social, Counselling, Psicología Transgeneracional, Arteterapia y acompañamiento de procesos. Agile Coach y Consteladora. Desarrollo comunitario. Talleres, jornadas, círculos y propuestas de autoconocimiento y desarrollo.</p>
       </div>
       <div class="lang-card">
         <h3>Arte & Expresión</h3>
-        <p>Fotografía, escritura, música, canto, cine e ilustración como recursos de exploración. Payamedicina y clown.</p>
+        <p>Arteterapia, fotografía, escritura, música, canto, cine e ilustración como recursos de exploración. Payamedicina y clown.</p>
       </div>
     </div>
 
     <!-- SOBRE MI & INTERACTIVO -->
     <section class="bio-card">
-      <h2 style="color: var(--primary); margin-bottom: 1rem;">Biografía & Propuesta</h2>
+      <h2>Biografía & Propuesta</h2>
       <p class="bio-text">
-        Mi recorrido profesional conecta las organizaciones, la educación, el acompañamiento personal, el arte y las historias familiares.
+        Mi recorrido profesional conecta las organizaciones, la educación, el acompañamiento personal y comunitario, el arte y las historias familiares.
         Mi propósito se centra en comprender cómo las personas construyen sentido, vínculos e identidad para abrir posibilidades reales de transformación.
       </p>
 
@@ -386,18 +365,30 @@
         <span>Ver Trayectoria & Formación Académica</span>
         <span class="icon">▼</span>
       </button>
-      
+
       <div id="formacion-content" class="accordion-content">
         <ul class="list-styled">
           <li><strong>Licenciada en Relaciones Laborales</strong> (2010)</li>
           <li><strong>Psicóloga Social</strong> (2016)</li>
           <li><strong>Formación Pedagógica</strong> (2018)</li>
-          <li><strong>Diplomatura en Educación de Jóvenes y Adultos</strong> - Universidad Pedagógica</li>
+          <li><strong>Diplomatura en Educación de Jóvenes y Adultos</strong> - UNIPE</li>
           <li><strong>Gestora Educativa</strong> - FLACSO (2019)</li>
           <li><strong>Posgrado en Psicología Organizacional</strong> - UBA (2020)</li>
-          <li><strong>Docencia Universitaria</strong> - UNLAM (2021)</li>
+          <li><strong>Docencia Media y Universitaria</strong> - UNLAM (2021)</li>
           <li><strong>Agile Coach</strong> - UTN (2021)</li>
           <li><strong>Especializaciones en HR IT:</strong> Marca empleadora, experiencia del empleado/a, gestión del conocimiento, cultura y diversidad.</li>
+          <li><strong>Especializaciones en HR:</strong>
+            <ul class="sub">
+              <li>Agile HR</li>
+              <li>People Analytics &amp; AI</li>
+              <li>OKRs, Metrics &amp; Processes</li>
+              <li>Cultural Transformation &amp; Processes</li>
+              <li>Designing Experiences</li>
+              <li>Functional Analyst &amp; Project Management</li>
+              <li>DEI &amp; RSE</li>
+              <li>Project Management</li>
+            </ul>
+          </li>
           <li><strong>Counsellor Psicológica</strong> (2025)</li>
           <li><strong>Consteladora Transgeneracional</strong> (2026)</li>
         </ul>
@@ -411,25 +402,91 @@
 
       <div id="proyectos-content" class="accordion-content">
         <ul class="list-styled">
-          <li><strong>Consultora BIG BANG:</strong> Strategic People System. Diseñamos organizaciones preparadas para escalar.</li>
-          <li><strong>Garabatosa:</strong> Ilustraciones con sentido.</li>
-          <li><strong>Raíces y Alas:</strong> Autora de libro en proceso.</li>
-          <li><strong>Payasocial / Payamédica:</strong> Clownterapia e intervención social.</li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Big Bang HR | Expertos en HR, Estrategia, Procesos y Sistemas:</strong> Strategic People System. Diseñamos organizaciones preparadas para escalar.</p>
+              <div class="project-links">
+                <a href="https://bigbanghr.netlify.app/" target="_blank" rel="noopener" class="btn-link">🌐 Web Big Bang HR</a>
+                <a href="https://www.instagram.com/bigbang.hr/" target="_blank" rel="noopener" class="btn-link">📷 Instagram Big Bang HR</a>
+                <a href="https://www.linkedin.com/in/yanina-paula-timpano/" target="_blank" rel="noopener" class="btn-link">🔗 LinkedIn</a>
+                <a href="https://medium.com/@yaninapaulatimpano" target="_blank" rel="noopener" class="btn-link">📝 Blog Medium</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Garabatosa:</strong> Ilustraciones con sentido.</p>
+              <div class="project-links">
+                <a href="https://garabatosa.netlify.app/" target="_blank" rel="noopener" class="btn-link">🎨 Landing Garabatosa</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Raíces y Alas:</strong> Autora de libro en proceso.</p>
+              <details class="ver-mas">
+                <summary class="btn-link">Ver más</summary>
+                <div class="libro">
+                  <img src="raices.jpg" width="460" height="545" alt="Ilustración de Garabatosa: una mujer con alas y raíces, de pelo largo con luna y estrellas, sobre fondo verde">
+                  <article class="paper-text">
+                    <h3>La mujer de bien</h3>
+                    <p>Es uno de los constructos más eficaces que produjo el patriarcado. No se presenta como una imposición sino como un ideal al que aspirar. Una mujer que existe para otros, no para sí misma. Su valor no reside en lo que ES sino en lo que DA: tiempo, cuerpo, cuidado, silencio, invisbilización y un cansancio que va drenando el alma. El adjetivo "buena" siempre refiere a su UTILIDAD para alguien más. Una mujer que no ocupa espacio. No reclama, no interrumpe, no incomoda. Cuando tiene una necesidad propia la minimiza, pide disculpas, siente culpa, la envuelve en consideración hacia el otro antes de animarse a nombrarla. Aprendió que sus deseos son secundarios y con el tiempo dejó de registrarlos como propios. Una mujer que regula sus emociones en función de lo ajeno. Sabe cuándo no es el momento. La mujer que tiene que controlar su ira para no parecer menos espiritual o con menos conciencia. Hay otra trampa: usar la espiritualidad para seguir complaciendo o suavizando el ambiente. Ella, administra conflictos que no generó. Se convirtió en experta en las necesidades de todos excepto en las suyas. Una mujer que reproduce el sistema y lo llama amor. El mandato se transmite en forma de cuidado, no de orden. Una mujer que confunde renuncia con virtud. Sacrificarse se llama dedicación, energía femenina. Callarse se llama madurez. No pedir lo que necesita se llama independencia.</p>
+                    <p>El lenguaje está tan capturado que hasta las formas de la resignación suenan a fortaleza.</p>
+                    <p>Lo que le pasa a una mujer en su cocina, en su cama, en su silencio, no es un problema privado sino el resultado de decisiones políticas, culturales e históricas muy concretas.</p>
+                    <p>Y en esos sistemas, en general, sos elegible como mujer, en tanto:</p>
+                    <p>Sostengas. Acompañes. Resuelvas. Resistas. Salves. Produzcas. No reclames. No expongas. Acá no está permitido tu deseo completo; con límites, ambición, necesidad de libertad y cansancio. El mandato de la mujer de bien; la que ofrece disponibilidad emocional obligatoria e incondicional, con dulzura performática y contención eterna.</p>
+                    <p>Ningún tipo de vínculo real debería exigir que desaparezcas para sostenerlo.</p>
+                    <p class="firma">Yani Timpano. Raíces y Alas.</p>
+                  </article>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Payamedicina / Payasóloga / Clown</strong></p>
+              <div class="project-links">
+                <a href="https://melodious-snickerdoodle-9b8734.netlify.app/#" target="_blank" rel="noopener" class="btn-link">🔴 Albalina · Payamédica</a>
+                <a href="chascona-clown.pdf" target="_blank" rel="noopener" class="btn-link">🎭 Chascona - Clown</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Panambí Espacio:</strong> Un espacio en la naturaleza que despierta lo salvaje. Arte, naturaleza y desarrollo humano y comunitario.</p>
+              <div class="project-links">
+                <a href="https://yaninapaulatimpano.github.io/espacio-panambi/" target="_blank" rel="noopener" class="btn-link">🌿 Web Panambí Espacio</a>
+                <a href="https://www.instagram.com/panambi_espacio/" target="_blank" rel="noopener" class="btn-link">📷 Instagram Panambí</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="proj-row">
+              <p><strong>Constelaciones Familiares con foco en Arteterapia</strong></p>
+              <details class="ver-mas">
+                <summary class="btn-link">Ver más</summary>
+                <div class="constela">
+                  <a class="folleto" href="folleto.jpg" target="_blank" rel="noopener" aria-label="Abrir el folleto en grande">
+                    <img src="folleto.jpg" width="1536" height="1024" alt="Folleto de Panambí Espacio: acompañamos procesos con conciencia, constelaciones familiares y arteterapia. Informes y reservas: Yanina Timpano, 1165614140, yaninapaulatimpano@gmail.com, Instagram panambi_espacio">
+                  </a>
+                  <div class="galeria">
+                    <img src="constelaciones-a.jpg" alt="Paño con ilustración de un árbol, figuras de madera y materiales para constelar">
+                    <img src="constelaciones-b.jpg" alt="Primer plano de figuras de madera pintadas con caras">
+                    <img src="constelaciones-c.jpg" alt="Lámina sobre los vincores, figuras de madera que representan personas, aspectos o recursos del sistema familiar">
+                    <img src="constelaciones-d.jpg" alt="Piezas de colores y figuras de madera sobre el paño del árbol">
+                  </div>
+                </div>
+              </details>
+            </div>
+          </li>
         </ul>
-
-        <div class="project-links">
-          <a href="https://bigbanghr.netlify.app/" target="_blank" class="btn-link">🌐 Consultora Big Bang</a>
-          <a href="https://www.linkedin.com/in/yanina-paula-timpano/" target="_blank" class="btn-link">🔗 LinkedIn</a>
-          <a href="https://medium.com/@yaninapaulatimpano" target="_blank" class="btn-link">📝 Blog Medium</a>
-          <a href="https://open.spotify.com/episode/0SIBNyMPNZ2lgzxq0MPVAQ" target="_blank" class="btn-link">🎙️ Podcast Diversidad</a>
-        </div>
       </div>
     </section>
 
     <!-- CONTACTO CON BOTÓN PARA COPIAR MAIL -->
     <section class="contact-section">
-      <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Contacto</h2>
-      <p style="color: var(--text-muted);">¿Querés que conectemos o trabajemos en conjunto? Copiá mi correo directo:</p>
+      <h2>Contacto</h2>
+      <p>¿Querés que conectemos o trabajemos en conjunto? Copiá mi correo directo:</p>
 
       <div class="copy-email-box">
         <span class="email-text" id="emailToCopy">yaninapaulatimpano@gmail.com</span>
@@ -440,7 +497,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Yanina Timpano. Todos los derechos reservados.</p>
+    <p>&copy; 2026 Yani Timpano. Todos los derechos reservados.</p>
   </footer>
 
   <script>
@@ -453,17 +510,159 @@
     function copyEmail() {
       const email = document.getElementById('emailToCopy').innerText;
       const btn = document.getElementById('copyBtn');
-      
-      navigator.clipboard.writeText(email).then(() => {
-        btn.innerText = '¡Copiado! ✓';
-        btn.classList.add('copied');
-        
+
+      const done = (label, ok) => {
+        btn.innerText = label;
+        btn.classList.toggle('copied', ok);
         setTimeout(() => {
           btn.innerText = '📋 Copiar Mail';
           btn.classList.remove('copied');
         }, 2500);
-      });
+      };
+
+      // Si el navegador bloquea el portapapeles, deja el mail seleccionado
+      const selectEmail = () => {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('emailToCopy'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        done('Seleccionado ✓', false);
+      };
+
+      if (!navigator.clipboard) return selectEmail();
+      navigator.clipboard.writeText(email).then(() => done('¡Copiado! ✓', true), selectEmail);
     }
+  </script>
+
+  <script>
+    // Pared de grafitis dibujada en el fondo
+    (function () {
+      const canvas = document.getElementById('wall');
+      const ctx = canvas.getContext('2d');
+      const colors = ['#FF5CA8', '#FFD23F', '#2EE6C9', '#FF8A3D', '#B08CFF', '#BFF547'];
+      let seed, W, H;
+
+      // Azar con semilla: la pared se ve igual en cada visita
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      function spray(x, y, r, color) {
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, r);
+        glow.addColorStop(0, color + '55');
+        glow.addColorStop(1, color + '00');
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        ctx.fillStyle = color;
+        for (let i = 0; i < r * 4; i++) {
+          const a = rnd() * Math.PI * 2;
+          const d = Math.pow(rnd(), 0.7) * r * 1.15;
+          ctx.globalAlpha = 0.15 + rnd() * 0.35;
+          ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 1.6, 1.6);
+        }
+        ctx.globalAlpha = 0.35;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = color;
+        for (let i = 0; i < 3; i++) {
+          const dx = x + (rnd() - 0.5) * r;
+          const len = r * (0.5 + rnd());
+          ctx.lineWidth = 2 + rnd() * 3;
+          ctx.beginPath();
+          ctx.moveTo(dx, y);
+          ctx.lineTo(dx, y + len);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(dx, y + len, ctx.lineWidth * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function doodle(kind, x, y, s, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((rnd() - 0.5) * 0.8);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 4;
+        ctx.lineCap = ctx.lineJoin = 'round';
+        ctx.beginPath();
+        if (kind === 0) {            // estrella
+          for (let i = 0; i <= 5; i++) {
+            const a = i * Math.PI * 4 / 5 - Math.PI / 2;
+            ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+          }
+        } else if (kind === 1) {     // espiral
+          for (let a = 0; a < 18; a += 0.3) ctx.lineTo(Math.cos(a) * a * s / 18, Math.sin(a) * a * s / 18);
+        } else if (kind === 2) {     // ojo
+          ctx.moveTo(-s, 0);
+          ctx.quadraticCurveTo(0, -s, s, 0);
+          ctx.quadraticCurveTo(0, s, -s, 0);
+          ctx.moveTo(s * 0.25, 0);
+          ctx.arc(0, 0, s * 0.25, 0, Math.PI * 2);
+        } else if (kind === 3) {     // flecha
+          ctx.moveTo(-s, s * 0.4);
+          ctx.bezierCurveTo(-s * 0.4, -s, s * 0.3, s, s, -s * 0.3);
+          ctx.moveTo(s * 0.55, -s * 0.35);
+          ctx.lineTo(s, -s * 0.3);
+          ctx.lineTo(s * 0.95, s * 0.15);
+        } else {                     // garabato
+          ctx.moveTo(-s, 0);
+          for (let i = 0; i < 5; i++) ctx.quadraticCurveTo(-s + i * s * 0.4 + s * 0.2, (i % 2 ? 1 : -1) * s * 0.6, -s + (i + 1) * s * 0.4, 0);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function draw() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = Math.max(window.innerHeight, document.documentElement.clientHeight) + 90;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seed = 20260;
+
+        // ladrillos apenas visibles
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 2;
+        for (let row = 0, y = 0; y < H; row++, y += 38) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          for (let x = row % 2 ? 45 : 0; x < W; x += 90) {
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + 38);
+          }
+          ctx.stroke();
+        }
+
+        const r = Math.max(90, Math.min(W, H) * 0.24);
+        [[0.04, 0.08], [0.93, 0.12], [0.7, 0.4], [0.1, 0.55], [0.96, 0.66], [0.35, 0.92], [0.55, 0.05]]
+          .forEach((p, i) => spray(W * p[0], H * p[1], r * (0.7 + rnd() * 0.5), colors[i % colors.length]));
+
+        const count = Math.round(W * H / 38000);
+        for (let i = 0; i < count; i++) {
+          doodle(i % 5, rnd() * W, rnd() * H, 12 + rnd() * 24, colors[Math.floor(rnd() * colors.length)]);
+        }
+
+      }
+
+      draw();
+      let lastW = window.innerWidth, lastH = window.innerHeight, timer;
+      window.addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          // evita redibujar cuando solo se mueve la barra del navegador del celular
+          if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 90) return;
+          lastW = window.innerWidth;
+          lastH = window.innerHeight;
+          draw();
+        }, 150);
+      });
+    })();
   </script>
 
 </body>
