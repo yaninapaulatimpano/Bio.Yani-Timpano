@@ -292,6 +292,74 @@
     .folleto { display: block; border: 4px solid var(--paper); border-radius: 18px; background: var(--paper); }
     .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1rem; }
 
+    /* Botón destacado de Ecosistema de Proyectos */
+    .bio-card .toggle-btn.destacado {
+      position: relative; margin-top: 2.8rem; padding: 1.3rem 1.4rem;
+      background: linear-gradient(100deg, var(--yellow), var(--orange) 50%, var(--pink));
+      border-color: var(--paper); font-size: 1.45rem;
+      box-shadow: 0 0 0 4px var(--ink), 7px 7px 0 4px var(--teal);
+      animation: llamar 3.2s ease-in-out infinite;
+    }
+    .destacado small { display: block; margin-top: 0.3rem; font: 400 1.1rem 'Patrick Hand', cursive; }
+    .destacado .aviso {
+      position: absolute; right: 0.8rem; top: -1.5rem; padding: 0.15rem 0.9rem;
+      background: var(--lime); border: 3px solid var(--ink); border-radius: 999px;
+      font-size: 1rem; transform: rotate(5deg);
+    }
+    .destacado .icon { font-size: 1.5rem; }
+    .toggle-btn.destacado.active { animation: none; }
+    .toggle-btn.destacado.active .aviso { display: none; }
+    @keyframes llamar {
+      0%, 70%, 100% { transform: rotate(0) scale(1); }
+      76% { transform: rotate(-1.4deg) scale(1.025); }
+      82% { transform: rotate(1.4deg) scale(1.025); }
+      88% { transform: rotate(-0.8deg) scale(1.01); }
+    }
+
+    /* Cada proyecto separado, con sus links debajo */
+    #proyectos-content .list-styled > li { margin: 0; padding-top: 1.5rem; padding-bottom: 1.2rem; }
+    #proyectos-content .list-styled > li + li { border-top: 4px dashed var(--teal); }
+    #proyectos-content .list-styled > li:nth-child(3n) { border-top-color: var(--pink); }
+    #proyectos-content .list-styled > li:nth-child(3n+1):not(:first-child) { border-top-color: var(--yellow); }
+    #proyectos-content .list-styled > li::before { top: 2.1rem; }
+    #proyectos-content .proj-row { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+    #proyectos-content .proj-row p { flex: none; }
+    #proyectos-content .proj-row > p > strong { display: block; font-size: 1.25rem; }
+    #proyectos-content .project-links { flex: none; }
+    #proyectos-content .ver-mas { flex: none; }
+
+    /* Chascona - Clown */
+    .clown { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
+    .clown-doc { background: #D8C9A0; color: #1D1712; border-radius: 20px; padding: 1.4rem; }
+    #proyectos-content .clown-doc p { margin-bottom: 1rem; }
+    .clown-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .clown-cabeza img { width: 34%; max-width: 210px; height: auto; border-radius: 6px; }
+    .clown-doc h3 { font-size: clamp(2rem, 8vw, 3.6rem); }
+    .clown-intro { font-size: 1.35rem; margin-top: 1rem; }
+    .clown-doc em { font-style: normal; color: #A8321C; }
+    .clown-doc mark { background: #F0DC94; padding: 0 0.3rem; }
+    .clown-doc h4 { font: 400 1.35rem 'Permanent Marker', cursive; color: #A8321C; margin: 1.4rem 0 0.8rem; }
+    .rasgos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+    .rasgos div { background: #F6F0E2; border-radius: 8px; padding: 0.9rem 1rem 0; }
+    .rasgos h5 { font: 400 1.05rem 'Permanent Marker', cursive; margin-bottom: 0.4rem; }
+    .sabemos { background: #1D1712; color: #F6F0E2; border-radius: 10px; padding: 0.1rem 1.2rem 1.2rem; margin-top: 1.4rem; }
+    .sabemos h4 { color: #F0DC94; }
+    .sabemos ul { list-style: '— '; padding-left: 1.2rem; columns: 2 210px; }
+    .sabemos li:nth-child(6) { color: #FF8A66; }
+    .clown-doc .clown-cierre { font: 400 1.5rem 'Permanent Marker', cursive; text-align: center; margin-top: 1.4rem; }
+    .clown-doc .clown-pie { text-align: center; margin-bottom: 0 !important; }
+    .galeria .ancha { grid-column: 1 / -1; }
+
+    .clown .galeria img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .list-styled .sabemos li { padding-left: 0; margin: 0 0 0.2rem; }
+    .list-styled .sabemos li::before { content: none; }
+    #proyectos-content .proj-row p.sub-proj { color: var(--yellow); margin-bottom: -0.2rem; }
+    @media (max-width: 600px) {
+      .clown-doc { padding: 1.1rem; }
+      .clown-cabeza { flex-direction: column; align-items: center; text-align: center; }
+      .clown-cabeza img { width: 70%; }
+    }
+
     footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); }
 
     footer p {
@@ -395,8 +463,9 @@
       </div>
 
       <!-- BOTÓN 2: PROYECTOS -->
-      <button class="toggle-btn" onclick="toggleAccordion('proyectos-content', this)">
-        <span>Ecosistema de Proyectos</span>
+      <button class="toggle-btn destacado" onclick="toggleAccordion('proyectos-content', this)">
+        <span class="aviso">¡Mirá acá! 👇</span>
+        <span>Ecosistema de Proyectos<small>Tocá y conocé mis proyectos 👀</small></span>
         <span class="icon">▼</span>
       </button>
 
@@ -447,8 +516,60 @@
               <p><strong>Payamedicina / Payasóloga / Clown</strong></p>
               <div class="project-links">
                 <a href="https://melodious-snickerdoodle-9b8734.netlify.app/#" target="_blank" rel="noopener" class="btn-link">🔴 Albalina · Payamédica</a>
-                <a href="chascona-clown.pdf" target="_blank" rel="noopener" class="btn-link">🎭 Chascona - Clown</a>
               </div>
+              <p class="sub-proj">🎭 Chascona - Clown</p>
+              <details class="ver-mas">
+                <summary class="btn-link">Ver más</summary>
+                <div class="clown">
+                  <article class="clown-doc">
+                    <div class="clown-cabeza">
+                      <div>
+                        <p class="clown-mini">tu clown · en construcción</p>
+                        <h3>CHASCONA</h3>
+                      </div>
+                      <img src="chascona-collage.jpg" width="532" height="832" loading="lazy" alt="Foto instantánea con un collage: libros de clown y Chascona con su vestuario">
+                    </div>
+                    <p class="clown-intro">La que no se peina. Le pusieron así porque <em>no corrige nada</em> — ni el pelo, ni la frase, ni el error.</p>
+                    <p><mark>Chascona</mark> vive más ligera. Se equivoca, es torpe, se traba al hablar — y no pasa nada. No entiende del todo y no especula: no se enrosca pensando qué debería hacer. No mira al pasado ni al futuro, está donde está. Le gusta lo que no combina. No es una gran actriz — es una presencia bien humanamente imperfecta, y eso alcanza.</p>
+                    <h4>✂ cómo es</h4>
+                    <div class="rasgos">
+                      <div><h5>El cuerpo</h5><p>Es inquieta, se mueve mucho. Le gusta el piso. No busca la postura linda ni se acomoda para verse bien.</p></div>
+                      <div><h5>El habla</h5><p>Se traba, empieza frases y las pierde. No entiende bien y no le hace falta — responde igual, con lo que tiene.</p></div>
+                      <div><h5>El tiempo</h5><p>No mira atrás ni adelante. No especula con lo que podría pasar. Está en lo que está pasando, nada más.</p></div>
+                      <div><h5>El vínculo</h5><p>Le interesa conectar con otro humano sin pensar en nada más allá. No busca gustar, busca estar ahí con alguien.</p></div>
+                      <div><h5>La estética</h5><p>Le gusta lo que no combina. Nada calculado, nada a juego — el desacomodo es parte de ella.</p></div>
+                      <div><h5>La presencia</h5><p>No es una gran actriz. No performa ni actúa bien. Es, nomás — imperfecta y humana, sin corregirse.</p></div>
+                    </div>
+                    <div class="sabemos">
+                      <h4>Lo que ya sabemos de ella</h4>
+                      <ul>
+                        <li>Vive más ligera</li>
+                        <li>Se equivoca</li>
+                        <li>Es torpe</li>
+                        <li>Se traba al hablar</li>
+                        <li>No entiende, no especula</li>
+                        <li>No performa</li>
+                        <li>No se enrosca</li>
+                        <li>No mira atrás ni adelante</li>
+                        <li>Le gusta lo que no combina</li>
+                        <li>Es inquieta, se mueve mucho</li>
+                        <li>Le gusta el piso</li>
+                        <li>Conecta sin pensar más allá</li>
+                      </ul>
+                    </div>
+                    <p class="clown-cierre">No performa, <em>es</em>.</p>
+                    <p class="clown-pie">Chascona · Clownterapia · En construcción</p>
+                  </article>
+                  <div class="galeria">
+                    <img class="ancha" src="chascona-grupo.jpg" width="553" height="379" loading="lazy" alt="Grupo grande de clowns y compañeros saludando frente a un telón rojo">
+                    <img src="chascona-retrato.jpg" width="900" height="693" loading="lazy" alt="Primer plano con nariz de clown, peluca verde y gorro tejido naranja">
+                    <img src="chascona-valija.jpg" width="302" height="240" loading="lazy" alt="Valija abierta con zapatos, una radio y otros objetos de clown">
+                    <img src="chascona-baile.jpg" width="900" height="1038" loading="lazy" alt="Baile de payasólogos sociales">
+                    <img src="chascona-maracas.jpg" width="900" height="1095" loading="lazy" alt="Payasa con peluca verde junto a dos personas">
+                    <img class="ancha" src="chascona-elenco.jpg" width="1059" height="1100" loading="lazy" alt="Grupo de payasas y payasos sonriendo">
+                  </div>
+                </div>
+              </details>
             </div>
           </li>
           <li>
